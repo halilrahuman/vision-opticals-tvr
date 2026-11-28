@@ -1,3 +1,4 @@
+const fs = require('fs');
 const path = require('path');
 require('dotenv').config();
 
@@ -26,7 +27,7 @@ const SANDBOX_PAYMENT_DEFAULTS = new Set([
 let defaultDbFilename = 'optii.db';
 if (IS_TEST) {
   defaultDbFilename = 'optii_test.db';
-} else if (IS_PRODUCTION) {
+} else if (IS_PRODUCTION && fs.existsSync(path.join(DATA_DIR, 'optii_prod.db'))) {
   defaultDbFilename = 'optii_prod.db';
 }
 
